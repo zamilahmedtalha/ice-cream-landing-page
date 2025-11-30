@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ice Cream Shop Landing Page - Static (Sticky Header)</title>
+    
+    <style>
+
+        
+        :root {
+            --primary-red: #d44c66;
+            --light-pink-bg: #ffe4e9;
+            --dark-text: #4a4a4a;
+            --light-text: #ffffff;
+            --passion-color: #f77c95;
+            --circle-pink: #f7b4c4;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-pink-bg);
+            
+            width: 1400px;
+            margin: 0 auto;
+         
+            min-height: 200vh; 
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER / NAVBAR (STICKY POSITIONING) --- */
+        .header {
+            overflow: hidden; 
+            padding: 20px 80px;
+            background-color: var(--light-pink-bg);
+            
+            /* --- STICKY PROPERTY ADDED HERE --- */
+            position: sticky;
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            float: left;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-right: 50px; 
+            padding-top: 5px;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin-right: 8px;
+            text-align: center;
+            line-height: 40px;
+            font-size: 30px;
+        }
+
+        .navbar {
+            float: left;
+        }
+
+        .navbar ul {
+            list-style: none;
+            overflow: hidden; 
+        }
+
+        .navbar ul li {
+            float: left;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            padding: 10px 25px; 
+            margin-top: 5px;
+            display: block; 
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .navbar ul li a.active {
+            color: var(--primary-red);
+        }
+
+        .buy-button {
+            float: right;
+            background-color: var(--primary-red);
+            color: var(--light-text);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        
+        .hero-section {
+            overflow: hidden; 
+            padding: 50px 80px 0;
+            height: 750px; 
+            position: relative;
+        }
+
+        .content-left {
+            float: left;
+            width: 55%; 
+            padding-right: 50px;
+            position: relative;
+            height: 100%;
+        }
+
+        .content-right {
+            float: left;
+            width: 45%; 
+            position: relative;
+            height: 100%;
+        }
+
+        /* --- CONTENT LEFT STYLES --- */
+        .content-left h1 {
+            font-size: 70px;
+            line-height: 1.1;
+            color: var(--primary-red);
+            margin-bottom: 30px;
+            font-weight: 900;
+            padding-top: 50px; 
+        }
+
+        .content-left h1 .passion {
+            color: var(--passion-color);
+            font-size: 85px;
+        }
+
+        .cta-buttons button {
+            display: inline-block;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .btn-products {
+            background-color: var(--primary-red);
+            color: var(--light-text);
+        }
+
+        .btn-how-its-made {
+            background-color: transparent;
+            color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+        }
+
+        
+        .bottom-left-info {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 450px;
+        }
+
+        .milk-splash-image {
+            position: absolute;
+            width: 300px;
+            height: 300px; 
+            bottom: 0;
+            left: -50px;
+            z-index: 1;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .splash-text {
+            position: relative;
+            z-index: 2;
+            padding-top: 150px;
+            padding-left: 30px;
+        }
+
+        .bio-eco-label {
+            display: block;
+            font-size: 40px;
+            font-weight: 900;
+            color: #58a45c;
+            margin-bottom: 10px;
+        }
+
+        .lorem-text {
+            color: var(--dark-text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+    
+        .ice-cream-image-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            margin-left: auto;
+            margin-right: 0;
+            z-index: 10;
+        }
+
+        .pink-circle {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background-color: var(--circle-pink);
+            border-radius: 50%;
+            z-index: -20 !important;
+            right: 0px;
+            top: 0px;
+        }
+
+        .ice-cream-placeholder {
+            position: relative;
+            z-index: 2;
+            width: 350px;
+            height: 500px;
+            margin-top: 50px;
+            margin-left: 50px;
+          
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            position: absolute;
+            right: 0px; 
+            top: 250px;
+            z-index: 3;
+            width: 200px; 
+        }
+
+        .stat {
+            text-align: right;
+            margin-bottom: 50px;
+        }
+
+        .stat .number {
+            font-size: 80px;
+            font-weight: 900;
+            color: var(--primary-red);
+            line-height: 1;
+        }
+
+        .stat .label {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--dark-text);
+            margin-top: 5px;
+        }
+        
+        /* --- SCROLL SPACE (FOR DEMONSTRATION) --- */
+        .scroll-space {
+            padding: 50px 80px;
+            height: 600px;
+            text-align: center;
+            font-size: 24px;
+            color: var(--dark-text);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"> <img src="logo 1.png" alt=""></div>
+            <span class="logo-text"></span>
+           
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#" class="active"><pre>         </pre></a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">How it's made?</a></li>
+                <li><a href="#">Our products</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="buy-button">Buy now ></button>
+    </header>
+
+    <main class="hero-section">
+        <div class="content-left">
+            <h1><br>MADE WITH<br><span class="passion">PASSION</span></h1>
+            <div class="cta-buttons">
+                <button class="btn-products">Products</button>
+                <button class="btn-how-its-made">How it's made?</button>
+            </div>
+            
+            <div class="bottom-left-info">
+                <div class="milk-splash-image">
+                    <img src="https://icecream-six.vercel.app/assets/milk.png" alt="">
+                    </div>
+                
+                <div class="splash-text">
+                    <span class="bio-eco-label">BIO ECO FRIENDLY</span>
+                    <p class="lorem-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-right">
+            <div class="ice-cream-image-container">
+                <img src="mainIcecream.png"  alt="">
+                <div class="pink-circle"></div>
+                <div class="ice-cream-placeholder">
+                    </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat">
+                    <p class="number">16</p>
+                    <p class="label">cafes</p>
+                </div>
+                <div class="stat">
+                    <p class="number">23</p>
+                    <p class="label">food trucks</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="scroll-space">
+        <p>This space is below the for seeing the navbar </p>
+        <p>NOW SEE THE NAVBAR FLOWWING YOU ;) </p>
+    </div>
+</body>
+</html>
